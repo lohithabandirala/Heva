@@ -1,0 +1,180 @@
+{
+    "uptime_s": 7.1,
+    "requests": {
+        "total": 382,
+        "by_outcome": {
+            "ok": 382
+        },
+        "by_cache_status": {
+            "miss": 231,
+            "hit": 151
+        },
+        "rate_rps_10s": 38.2,
+        "rate_rps_60s": 6.37,
+        "in_flight": 0,
+        "error_rate": 0.0
+    },
+    "latency_ms": {
+        "total_request": {
+            "count": 382,
+            "window": 382,
+            "p50": 302.27,
+            "p95": 445.89,
+            "p99": 522.71,
+            "mean": 217.43,
+            "max": 531.93
+        },
+        "total_request_cache_hit": {
+            "count": 151,
+            "window": 151,
+            "p50": 0.81,
+            "p95": 12.0,
+            "p99": 26.62,
+            "mean": 3.87,
+            "max": 28.16
+        },
+        "total_request_model_path": {
+            "count": 231,
+            "window": 231,
+            "p50": 369.39,
+            "p95": 460.05,
+            "p99": 523.75,
+            "mean": 357.03,
+            "max": 531.93
+        },
+        "model_backend_call": {
+            "count": 49,
+            "window": 49,
+            "p50": 139.81,
+            "p95": 185.21,
+            "p99": 194.83,
+            "mean": 132.36,
+            "max": 199.6
+        },
+        "model_inference_reported": {
+            "count": 49,
+            "window": 49,
+            "p50": 94.53,
+            "p95": 121.41,
+            "p99": 138.07,
+            "mean": 97.12,
+            "max": 141.91
+        },
+        "queue_wait": {
+            "count": 231,
+            "window": 231,
+            "p50": 50.64,
+            "p95": 95.14,
+            "p99": 130.34,
+            "mean": 59.63,
+            "max": 131.57
+        },
+        "embedding": {
+            "count": 382,
+            "window": 382,
+            "p50": 70.92,
+            "p95": 228.25,
+            "p99": 304.92,
+            "mean": 80.33,
+            "max": 305.94
+        }
+    },
+    "batching": {
+        "enabled": true,
+        "window_ms": 50.0,
+        "max_batch_size": 32,
+        "max_inflight_batches": 2,
+        "batches": 49,
+        "avg_batch_size": 4.71,
+        "size_distribution": {
+            "1": 18,
+            "2-4": 4,
+            "5-8": 22,
+            "9-16": 4,
+            "17-32": 1,
+            "33-64": 0,
+            "65+": 0
+        },
+        "flush_reasons": {
+            "window": 49
+        },
+        "queue_depth": 0,
+        "inflight_batches": 0
+    },
+    "cache": {
+        "size": 231,
+        "fresh_entries": 231,
+        "max_size": 10000,
+        "lookups": 382,
+        "hits": 151,
+        "misses": 231,
+        "hit_rate": 0.3953,
+        "avg_hit_similarity": 0.9888,
+        "degraded_hits": 0,
+        "stale_hits": 0,
+        "near_misses_below_threshold": 0,
+        "hit_similarity_histogram": {
+            "0.92-0.94": 11,
+            "0.94-0.96": 6,
+            "0.96-0.98": 3,
+            "0.98-1.00": 131
+        },
+        "inference_calls_saved": 151,
+        "estimated_model_ms_saved": 4239.5,
+        "inserts": 231,
+        "in_place_updates": 0,
+        "evictions_lru": 0,
+        "evictions_ttl": 0,
+        "config": {
+            "similarity_threshold": 0.92,
+            "degraded_similarity_threshold": 0.88,
+            "ttl_seconds": 300.0,
+            "stale_grace_seconds": 3600.0
+        },
+        "estimated_backend_calls_saved": 32.0
+    },
+    "circuit_breaker": {
+        "state": "closed",
+        "trip_count": 1,
+        "consecutive_failures": 0,
+        "half_open_successes": 0,
+        "probes_in_flight": 0,
+        "rejected_requests": 50,
+        "retry_after_s": 0.0,
+        "config": {
+            "failure_threshold": 5,
+            "latency_threshold_ms": 1000.0,
+            "cooldown_seconds": 10.0,
+            "half_open_probe_ratio": 0.1,
+            "half_open_max_probes": 5,
+            "half_open_success_threshold": 3
+        },
+        "recent_transitions": [
+            {
+                "from": "closed",
+                "to": "open",
+                "reason": "5 consecutive failed calls, last: error",
+                "at": 1798706625.9159706
+            },
+            {
+                "from": "open",
+                "to": "half_open",
+                "reason": "cooldown elapsed",
+                "at": 1798706636.505697
+            },
+            {
+                "from": "half_open",
+                "to": "closed",
+                "reason": "3 successful probe calls",
+                "at": 1798706636.957559
+            }
+        ]
+    },
+    "backend": {
+        "url": "http://localhost:9000",
+        "calls": {
+            "ok": 49
+        }
+    },
+    "errors": {}
+}

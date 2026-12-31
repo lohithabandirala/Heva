@@ -14,6 +14,6 @@
       "0.98-1.00": 5
     }
   },
-  "latency_hit_p50_ms": 17.51,
-  "latency_model_path_p50_ms": 162.39
+  "latency_hit_p50_ms": 22.84,
+  "latency_model_path_p50_ms": 156.35
 }
