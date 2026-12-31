@@ -32,10 +32,10 @@ class BatchingConfig:
 @dataclass
 class CacheConfig:
     enabled: bool = field(default_factory=lambda: _b("CACHE_ENABLED", True))
-    similarity_threshold: float = field(default_factory=lambda: _f("CACHE_SIMILARITY_THRESHOLD", 0.90))
+    similarity_threshold: float = field(default_factory=lambda: _f("CACHE_SIMILARITY_THRESHOLD", 0.92))
     # When the circuit is open we would rather give a slightly-less-similar
     # answer than an error, so the bar is lowered (see README, "degradation").
-    degraded_similarity_threshold: float = field(default_factory=lambda: _f("CACHE_DEGRADED_THRESHOLD", 0.82))
+    degraded_similarity_threshold: float = field(default_factory=lambda: _f("CACHE_DEGRADED_THRESHOLD", 0.88))
     ttl_seconds: float = field(default_factory=lambda: _f("CACHE_TTL_SECONDS", 300))
     # While degraded we also accept entries this far past their TTL.
     stale_grace_seconds: float = field(default_factory=lambda: _f("CACHE_STALE_GRACE_SECONDS", 3600))

@@ -1,0 +1,25 @@
+18 paraphrase pairs: min 0.886  median 0.963
+18 different-meaning pairs: max 0.902  median 0.672
+
+threshold  precision  recall  false_hits  missed_paraphrases
+  0.80       90.0%   100.0%       2             0
+  0.82       94.7%   100.0%       1             0
+  0.85       94.7%   100.0%       1             0
+  0.88       94.7%   100.0%       1             0
+  0.90       94.1%    88.9%       1             2
+  0.91      100.0%    88.9%       0             2
+  0.92      100.0%    88.9%       0             2
+  0.93      100.0%    77.8%       0             4
+  0.94      100.0%    61.1%       0             7
+  0.95      100.0%    55.6%       0             8
+  0.97      100.0%    38.9%       0            11
+
+Hardest cases (closest to the boundary):
+  0.924  SAME  'Is there a student discount?' vs 'Do you have a student discount?'
+  0.925  SAME  'Where is my order?' vs 'Can you tell me where my order is?'
+  0.936  SAME  'What are your opening hours?' vs 'What are your opening hours today?'
+  0.902  DIFF  'The delivery was fast' vs 'The delivery was slow'
+  0.938  SAME  'How do I reset my password?' vs 'What are the steps to reset my password'
+  0.940  SAME  'Customer support was very helpful' vs 'The customer support was really helpful'
+  0.941  SAME  'How do I reset my password?' vs 'I forgot my password, how do I reset it?'
+  0.893  SAME  'What is your refund policy?' vs 'Can you explain the refund policy?'

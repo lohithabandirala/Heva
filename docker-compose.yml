@@ -28,8 +28,8 @@ services:
       BATCH_MAX_INFLIGHT: "2"
       BATCH_MAX_QUEUE: "2000"
       CACHE_ENABLED: "true"
-      CACHE_SIMILARITY_THRESHOLD: "0.90"
-      CACHE_DEGRADED_THRESHOLD: "0.82"
+      CACHE_SIMILARITY_THRESHOLD: "0.92"     # calibrated, see README + loadtest/calibrate_threshold.py
+      CACHE_DEGRADED_THRESHOLD: "0.88"
       CACHE_TTL_SECONDS: "300"
       CACHE_STALE_GRACE_SECONDS: "3600"
       CACHE_MAX_SIZE: "10000"
