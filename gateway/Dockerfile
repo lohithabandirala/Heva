@@ -11,4 +11,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=5s --timeout=3s --retries=30 CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:8000/health')"
 # One worker on purpose: batching, cache and breaker state live in this process.
 # Scale out with more replicas behind a load balancer (see README, "10x load").
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "warning", "--workers", "1"]
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--timeout-keep-alive", "75", "--log-level", "warning", "--workers", "1"]

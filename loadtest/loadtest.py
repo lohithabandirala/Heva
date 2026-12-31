@@ -45,10 +45,17 @@ def random_text() -> str:
 
 
 async def post(session, base, text, cache="bypass"):
-    t0 = time.perf_counter()
-    async with session.post(f"{base}/v1/infer", json={"text": text, "cache": cache}) as r:
-        body = await r.json()
-        return r.status, (time.perf_counter() - t0) * 1000, body
+    # One retry on a stale keep-alive socket: the server may close an idle pooled
+    # connection between phases at the same moment the client reuses it.
+    for attempt in range(2):
+        t0 = time.perf_counter()
+        try:
+            async with session.post(f"{base}/v1/infer", json={"text": text, "cache": cache}) as r:
+                body = await r.json()
+                return r.status, (time.perf_counter() - t0) * 1000, body
+        except aiohttp.ServerDisconnectedError:
+            if attempt:
+                raise
 
 
 async def admin(session, base, path, payload=None, model_base=None):
