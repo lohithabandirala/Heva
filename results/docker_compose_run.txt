@@ -1,0 +1,84 @@
+# docker compose up --build on a fresh VPS (InstaBox, Debian 13, 4 vCPU / 8 GiB)
+# 2026-12-31, repo at ea1d892 + keep-alive fix; load generator ran on the same VM
+
+Docker version 29.8.2, build 7fc2dff
+Docker Compose version v5.6.0
+hevo--gateway-1 hevo--gateway Up 5 minutes (healthy)
+hevo--model-1 hevo--model Up 5 minutes (healthy)
+4
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       975Mi       5.0Gi       724Ki       2.3Gi       6.9Gi
+
+17 passed (pytest)
+
+
+=== Batching benchmark (cache bypassed, unique inputs) ===
+  single   c=1      10.8 rps  p50    92.6  p95   103.0  p99   108.1 ms  avg batch 1.0
+  single   c=8      11.8 rps  p50   678.0  p95   713.5  p99   724.2 ms  avg batch 1.0
+  single   c=32     11.6 rps  p50  2734.5  p95  2793.4  p99  2804.6 ms  avg batch 1.0
+  single   c=64     11.7 rps  p50  5446.1  p95  5516.8  p99  5527.2 ms  avg batch 1.0
+  batched  c=1       7.0 rps  p50   142.0  p95   153.8  p99   156.2 ms  avg batch 1.0
+  batched  c=8      47.0 rps  p50   170.8  p95   185.1  p99   186.5 ms  avg batch 8.0
+  batched  c=32    136.1 rps  p50   228.4  p95   252.2  p99   254.9 ms  avg batch 30.77
+  batched  c=64    141.6 rps  p50   421.4  p95   483.3  p99   489.8 ms  avg batch 25.0
+
+| Concurrency | Single rps | Batched rps | Speed-up | Single p50 / p99 (ms) | Batched p50 / p99 (ms) | Avg batch |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 10.8 | 7.0 | 0.6x | 92.6 / 108.1 | 142.0 / 156.2 | 1.0 |
+| 8 | 11.8 | 47.0 | 4.0x | 678.0 / 724.2 | 170.8 / 186.5 | 8.0 |
+| 32 | 11.6 | 136.1 | 11.7x | 2734.5 / 2804.6 | 228.4 / 254.9 | 30.77 |
+| 64 | 11.7 | 141.6 | 12.1x | 5446.1 / 5527.2 | 421.4 / 489.8 | 25.0 |
+
+=== Semantic cache correctness ===
+  paraphrase  hit   sim=0.9917   21.0 ms  'How can I reset my password?' -> matched 'How do I reset my password?'
+  paraphrase  hit   sim=0.9414   24.2 ms  'I forgot my password, how do I reset it?' -> matched 'How do I reset my password?'
+  paraphrase  hit   sim=0.9925   12.2 ms  "What's your refund policy?" -> matched 'What is your refund policy?'
+  paraphrase  hit   sim=0.9248   15.4 ms  'Can you tell me where my order is?' -> matched 'Where is my order?'
+  paraphrase  hit   sim=0.9955   15.9 ms  'How can I cancel my subscription?' -> matched 'How do I cancel my subscription?'
+  paraphrase  hit   sim=0.9687   36.0 ms  "I really love this product, it's amazing" -> matched 'I love this product, it is amazing'
+  paraphrase  hit   sim=0.9912   20.0 ms  'This app is terrible, it keeps crashing' -> matched 'This app is terrible and keeps crashing'
+  paraphrase  hit   sim=0.9873   10.6 ms  'The battery drains really fast' -> matched 'The battery drains very fast'
+  negative    miss   155.3 ms  'How do I change my username?'
+  negative    miss   161.7 ms  'What is your privacy policy?'
+  negative    miss   156.1 ms  'How do I cancel my order?'
+  negative    miss   164.2 ms  'This product is not good'
+  negative    miss   171.7 ms  'The battery charges very fast'
+  negative    miss   151.9 ms  'Is there a senior discount?'
+{
+  "paraphrase_hits": "8/8",
+  "hits_with_identical_answer": "8/8",
+  "false_hits_on_hard_negatives": "0/6",
+  "metrics_cache": {
+    "hit_rate": 0.3636,
+    "avg_hit_similarity": 0.9741,
+    "inference_calls_saved": 8,
+    "near_misses_below_threshold": 0,
+    "hit_similarity_histogram": {
+      "0.92-0.94": 1,
+      "0.94-0.96": 1,
+      "0.96-0.98": 1,
+      "0.98-1.00": 5
+    }
+  },
+  "latency_hit_p50_ms": 16.12,
+  "latency_model_path_p50_ms": 158.82
+}
+
+=== Circuit breaker + degradation ===
+  t+  0.3s  cached answers for 'How do I reset my password?' and 'What is your refund policy?'
+  t+  0.3s  model backend set to hard_down
+  t+  0.4s  new request -> HTTP 502 backend_http_error breaker=closed
+  t+  0.4s  new request -> HTTP 502 backend_http_error breaker=closed
+  t+  0.5s  new request -> HTTP 502 backend_http_error breaker=closed
+  t+  0.5s  new request -> HTTP 502 backend_http_error breaker=closed
+  t+  0.6s  new request -> HTTP 502 backend_http_error breaker=open
+  t+  0.6s  new request -> HTTP 503 circuit_open breaker=open
+  t+  0.6s  new request -> HTTP 503 circuit_open breaker=open
+  t+  0.6s  new request -> HTTP 503 circuit_open breaker=open
+  t+  0.6s  while OPEN 'How can I reset my password?' -> HTTP 200 cache=hit sim=0.9917 degraded=False 
+  t+  0.6s  while OPEN 'Can you explain the refund policy?' -> HTTP 200 cache=degraded_hit sim=0.893 degraded=True 
+  t+  0.6s  while OPEN 'Do you ship internationally?' -> HTTP 503 cache=None sim=None degraded=None circuit_open
+  t+  0.6s  model backend repaired; waiting 10s cooldown
+  t+ 11.1s  recovery request #0 -> HTTP 503 breaker=half_open
+  t+ 11.6s  recovery request #34 -> HTTP 200 breaker=closed
+  t+ 11.6s  final breaker: closed, trip_count=1
