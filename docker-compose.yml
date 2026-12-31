@@ -1,0 +1,43 @@
+# One command: docker compose up --build
+services:
+  model:
+    build:
+      context: ./model_server
+      args:
+        MODEL_MODE: ${MODEL_MODE:-stub}      # MODEL_MODE=hf for the real DistilBERT classifier
+    environment:
+      MODEL_MODE: ${MODEL_MODE:-stub}
+      MODEL_BASE_MS: "80"                   # fixed cost of one forward pass
+      MODEL_PER_ITEM_MS: "4"                # marginal cost per extra row in the batch
+      MODEL_JITTER_PCT: "0.15"
+      MODEL_MAX_BATCH: "64"
+      MODEL_MAX_CONCURRENT_BATCHES: "1"     # one "GPU": one forward pass at a time
+    ports: ["9000:9000"]
+
+  gateway:
+    build: ./gateway
+    depends_on:
+      model:
+        condition: service_healthy
+    environment:
+      MODEL_URL: http://model:9000
+      BACKEND_TIMEOUT_S: "5"
+      BATCH_ENABLED: "true"
+      BATCH_WINDOW_MS: "50"
+      BATCH_MAX_SIZE: "32"
+      BATCH_MAX_INFLIGHT: "2"
+      BATCH_MAX_QUEUE: "2000"
+      CACHE_ENABLED: "true"
+      CACHE_SIMILARITY_THRESHOLD: "0.90"
+      CACHE_DEGRADED_THRESHOLD: "0.82"
+      CACHE_TTL_SECONDS: "300"
+      CACHE_STALE_GRACE_SECONDS: "3600"
+      CACHE_MAX_SIZE: "10000"
+      CB_FAILURE_THRESHOLD: "5"
+      CB_LATENCY_THRESHOLD_MS: "1000"
+      CB_COOLDOWN_SECONDS: "10"
+      CB_HALF_OPEN_PROBE_RATIO: "0.10"
+      CB_HALF_OPEN_MAX_PROBES: "5"
+      CB_HALF_OPEN_SUCCESSES: "3"
+      MODEL_VERSION: "v1"
+    ports: ["8000:8000"]
