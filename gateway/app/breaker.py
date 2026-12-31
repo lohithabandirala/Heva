@@ -87,6 +87,7 @@ class CircuitBreaker:
             self.opened_at = self._clock()
             self.trip_count += 1
             self.half_open_successes = 0
+            self.probes_in_flight = 0
         elif new == State.HALF_OPEN:
             self.half_open_successes = 0
             self.probes_in_flight = 0
@@ -94,6 +95,7 @@ class CircuitBreaker:
             self.opened_at = None
             self.consecutive_failures = 0
             self.half_open_successes = 0
+            self.probes_in_flight = 0
         self.transitions.append({"from": old.value, "to": new.value, "reason": reason, "at": time.time()})
         self.transitions = self.transitions[-20:]
         if self.on_transition:

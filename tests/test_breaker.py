@@ -75,6 +75,7 @@ def test_half_open_closes_after_k_successes():
     assert cb.state == State.HALF_OPEN
     cb.record_call(True, 10, g)
     assert cb.state == State.CLOSED and cb.consecutive_failures == 0
+    assert cb.probes_in_flight == 0                    # probe slots never leak into CLOSED
 
 
 def test_half_open_failure_reopens_and_restarts_cooldown():
