@@ -1,0 +1,19 @@
+{
+  "paraphrase_hits": "8/8",
+  "hits_with_identical_answer": "8/8",
+  "false_hits_on_hard_negatives": "0/6",
+  "metrics_cache": {
+    "hit_rate": 0.3636,
+    "avg_hit_similarity": 0.9741,
+    "inference_calls_saved": 8,
+    "near_misses_below_threshold": 0,
+    "hit_similarity_histogram": {
+      "0.92-0.94": 1,
+      "0.94-0.96": 1,
+      "0.96-0.98": 1,
+      "0.98-1.00": 5
+    }
+  },
+  "latency_hit_p50_ms": 17.51,
+  "latency_model_path_p50_ms": 162.39
+}

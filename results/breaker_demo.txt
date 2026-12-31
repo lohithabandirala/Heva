@@ -1,0 +1,51 @@
+t+  0.3s  cached answers for 'How do I reset my password?' and 'What is your refund policy?'
+t+  0.3s  model backend set to hard_down
+t+  0.4s  new request -> HTTP 502 backend_http_error breaker=closed
+t+  0.4s  new request -> HTTP 502 backend_http_error breaker=closed
+t+  0.5s  new request -> HTTP 502 backend_http_error breaker=closed
+t+  0.5s  new request -> HTTP 502 backend_http_error breaker=closed
+t+  0.6s  new request -> HTTP 502 backend_http_error breaker=open
+t+  0.6s  new request -> HTTP 503 circuit_open breaker=open
+t+  0.6s  new request -> HTTP 503 circuit_open breaker=open
+t+  0.6s  new request -> HTTP 503 circuit_open breaker=open
+t+  0.6s  while OPEN 'How can I reset my password?' -> HTTP 200 cache=hit sim=0.9917 degraded=False 
+t+  0.6s  while OPEN 'Can you explain the refund policy?' -> HTTP 200 cache=degraded_hit sim=0.893 degraded=True 
+t+  0.6s  while OPEN 'Do you ship internationally?' -> HTTP 503 cache=None sim=None degraded=None circuit_open
+t+  0.6s  model backend repaired; waiting 10s cooldown
+t+ 11.1s  recovery request #0 -> HTTP 503 breaker=half_open
+t+ 11.4s  recovery request #24 -> HTTP 502 breaker=open
+t+ 11.4s  final breaker: open, trip_count=3
+
+recent transitions:
+[
+  {
+    "from": "open",
+    "to": "half_open",
+    "reason": "cooldown elapsed",
+    "at": 1798706354.4616976
+  },
+  {
+    "from": "half_open",
+    "to": "closed",
+    "reason": "3 successful probe calls",
+    "at": 1798706354.877865
+  },
+  {
+    "from": "closed",
+    "to": "open",
+    "reason": "5 consecutive failed calls, last: error",
+    "at": 1798706362.7691782
+  },
+  {
+    "from": "open",
+    "to": "half_open",
+    "reason": "cooldown elapsed",
+    "at": 1798706373.3352838
+  },
+  {
+    "from": "half_open",
+    "to": "open",
+    "reason": "probe failed: error",
+    "at": 1798706373.5509014
+  }
+]
